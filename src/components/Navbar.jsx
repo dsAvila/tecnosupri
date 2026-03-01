@@ -1,6 +1,6 @@
 import React from "react";
 import { NavbarMenu } from "../data/navigation";
-import Logo from "../assets/images/logo.svg";
+import Logo from "../assets/images/logo-full.svg";
 import { MdMenu } from "react-icons/md";
 import ResponsiveMenu from "./ResponsiveMenu";
 
@@ -11,7 +11,13 @@ const Navbar = () => {
       <nav className="fixed top-0 w-full z-50 bg-white backdrop-blur-sm">
         <div className="container mx-auto max-w-7xl flex justify-between items-center py-6 px-6 md:px-12">
           <div className="flex items-center">
-            <a href="/">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault(); // Impede o carregamento da página
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
               <img
                 src={Logo}
                 alt="Tecnosupri"

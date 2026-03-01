@@ -1,6 +1,6 @@
 import React from "react";
 import { NavbarMenu } from "../data/navigation";
-import Logo from "../assets/images/logo.svg";
+import Logo from "../assets/images/logo-full.svg";
 import { MdMenu } from "react-icons/md";
 import ResponsiveMenu from "./ResponsiveMenu";
 

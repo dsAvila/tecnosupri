@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar";
 
 const Header = () => {
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
+    <header>
       <Navbar />
     </header>
   );

@@ -1,14 +1,16 @@
 import React from "react";
 import Header from "../sections/Header";
+import Hero from "../sections/Hero";
 
 const Home = () => {
   return (
     <>
-      <Header/>
+      <Header />
+      <Hero />
 
       <main></main>
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

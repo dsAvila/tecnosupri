@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { NavbarMenu } from "../data/navigation";
 import Logo from "../assets/images/logo-full.svg";
 import { MdMenu } from "react-icons/md";
@@ -6,15 +6,42 @@ import ResponsiveMenu from "./ResponsiveMenu";
 
 const Navbar = () => {
   const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+
+      setScrolled(scrollPosition > 20);
+
+      if (scrollPosition > 100 && open) {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [open]);
+
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-white backdrop-blur-sm">
-        <div className="container mx-auto max-w-7xl flex justify-between items-center py-6 px-6 md:px-12">
+      <nav
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-white/80 backdrop-blur-md shadow-md border-b border-gray-100 py-4"
+            : "bg-transparent border-transparent"
+        }`}
+      >
+        <div
+          className={`container mx-auto max-w-7xl flex justify-between items-center px-6 md:px-12 transition-all duration-300 ${
+            scrolled ? "py-3" : "py-6"
+          }`}
+        >
           <div className="flex items-center">
             <a
               href="#home"
               onClick={(e) => {
-                e.preventDefault(); // Impede o carregamento da página
+                e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
@@ -26,6 +53,7 @@ const Navbar = () => {
             </a>
           </div>
 
+          {/* Desktop Menu */}
           <div className="hidden lg:block">
             <ul className="flex items-center gap-8 text-gray-600">
               {NavbarMenu.map((item) => {
@@ -52,7 +80,10 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu */}
-          <div className="lg:hidden" onClick={() => setOpen(!open)}>
+          <div
+            className="lg:hidden  cursor-pointer"
+            onClick={() => setOpen(!open)}
+          >
             <MdMenu className="text-4xl" />
           </div>
         </div>
